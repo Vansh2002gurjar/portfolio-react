@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Syne:wght@400;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-bg text-text-main font-jetbrains overflow-x-hidden;
+    cursor: none;
+  }
+
+  /* Scanlines overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.025) 2px,
+      rgba(0, 0, 0, 0.025) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+}
+
+@layer components {
+  /* Scroll indicator line animation */
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #00E5FF;
+    animation: scrollLine 2s infinite;
+  }
+
+  /* Stat card top-border glow on hover */
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #00E5FF, transparent);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+
+  /* Project card gradient overlay on hover */
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.03) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .project-card:hover::after { opacity: 1; }
+
+  /* Project visual inner shape pseudo */
+  .project-visual-shape::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255,45,85,0.7);
+    animation: spinShape 5s linear infinite reverse;
+  }
+
+  /* Nav link underline */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: #00E5FF;
+    transition: width .3s;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Contact email stroke hover */
+  .contact-email:hover {
+    color: #00E5FF;
+    -webkit-text-stroke: 1px transparent;
+  }
+
+  /* Social link prefix */
+  .social-link::before {
+    content: '//';
+    color: #00E5FF;
+  }
+
+  /* Skill bar fill */
+  .skill-fill {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skill-fill.animated {
+    transform: scaleX(1);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  @keyframes scrollLine { to { left: 200%; } }
+  @keyframes spinShape  { to { transform: rotate(405deg); } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
