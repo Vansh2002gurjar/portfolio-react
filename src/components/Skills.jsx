@@ -6,8 +6,8 @@ const skillGroups = [
     skills: [
       { name: 'React.js',        pct: '88%', w: 0.88 },
       { name: 'JavaScript',      pct: '90%', w: 0.90 },
-      { name: 'MongoDB',      pct: '92%', w: 0.92 },
-      { name: 'n8n',    pct: '85%', w: 0.85 },
+      { name: 'MongoDB',         pct: '92%', w: 0.92 },
+      { name: 'n8n',             pct: '85%', w: 0.85 },
     ],
   },
   {
@@ -28,7 +28,6 @@ const skillGroups = [
       { name: 'Pandas',           pct: '82%', w: 0.82 },
     ],
   },
-
 ]
 
 export default function Skills() {
@@ -57,17 +56,17 @@ export default function Skills() {
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="px-16 py-32">
-      <div className="flex items-center gap-8 mb-20">
-        <span className="font-bebas text-[5rem] text-transparent [-webkit-text-stroke:1px_rgba(0,229,255,0.18)] leading-none">03</span>
-        <h2 className="font-bebas text-[3.5rem] tracking-[0.05em] leading-none">
+    <section id="skills" ref={sectionRef} className="px-6 md:px-16 py-20 md:py-32">
+      <div className="flex items-center gap-4 md:gap-8 mb-12 md:mb-20">
+        <span className="font-bebas text-[3.5rem] md:text-[5rem] text-transparent [-webkit-text-stroke:1px_rgba(0,229,255,0.18)] leading-none">03</span>
+        <h2 className="font-bebas text-[2.5rem] md:text-[3.5rem] tracking-[0.05em] leading-none">
           TECH <span className="text-primary">STACK</span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-3 gap-[2px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px]">
         {skillGroups.map(group => (
-          <div key={group.title} className="skill-group reveal bg-surface border border-border p-10">
+          <div key={group.title} className="skill-group reveal bg-surface border border-border p-8 md:p-10">
             <div className="font-bebas text-[1.1rem] text-primary tracking-[0.12em] mb-8 pb-4 border-b border-border">
               {group.title}
             </div>

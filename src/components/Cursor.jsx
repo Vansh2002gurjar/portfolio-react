@@ -1,10 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function Cursor() {
   const dotRef  = useRef(null)
   const ringRef = useRef(null)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    // Disable custom cursor on touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return
+
+    setVisible(true)
     const dot  = dotRef.current
     const ring = ringRef.current
     let cx = 0, cy = 0, rx = 0, ry = 0
@@ -50,6 +55,8 @@ export default function Cursor() {
       })
     }
   }, [])
+
+  if (!visible) return null
 
   return (
     <>

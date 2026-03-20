@@ -12,6 +12,10 @@
     cursor: none;
   }
 
+  @media (pointer: coarse) {
+    body { cursor: auto; }
+  }
+
   /* Scanlines overlay */
   body::after {
     content: '';
